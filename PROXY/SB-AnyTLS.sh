@@ -331,9 +331,9 @@ inst_cert() {
     local reload_cmd="systemctl restart ${TEMPLATE_NAME}@${instance}"
     
     if [[ "$vps_ip" =~ ":" ]]; then
-      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-256 --listen-v6 --insecure
+      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-384 --listen-v6 --insecure
     else
-      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-256 --insecure
+      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-384 --insecure
     fi
     
     if "$acme_cmd" --install-cert -d "${domain}" --key-file "$key_path" --fullchain-file "$cert_path" --ecc --reloadcmd "$reload_cmd"; then
