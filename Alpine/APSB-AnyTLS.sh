@@ -346,9 +346,9 @@ inst_cert() {
     local reload_cmd="/sbin/rc-service ${TEMPLATE_NAME}.${instance} restart 2>/dev/null || echo '[信息] 初次部署，跳过服务同步'"
     
     if [[ "$vps_ip" =~ ":" ]]; then
-      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-256 --listen-v6 --insecure
+      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-384 --listen-v6 --insecure
     else
-      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-256 --insecure
+      "$acme_cmd" --issue -d "${domain}" --standalone -k ec-384 --insecure
     fi
     
     if "$acme_cmd" --install-cert -d "${domain}" --key-file "$key_path" --fullchain-file "$cert_path" --ecc --reloadcmd "$reload_cmd"; then
